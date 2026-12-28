@@ -7,6 +7,7 @@ const TEXT = {
         manualLabel: 'หรือพิมพ์รายชื่อ (บรรทัดละ 1 ชื่อ)',
         add: 'เพิ่มรายชื่อ',
         clear: 'ล้างทั้งหมด',
+        clearCache: 'ล้างแคช',
         count: 'ทั้งหมด {value} รายการ',
         spin: 'หมุน',
         selected: 'ผู้ที่ได้รับเลือก: {value}',
@@ -21,6 +22,7 @@ const TEXT = {
         manualLabel: 'Or type names (one per line)',
         add: 'Add names',
         clear: 'Clear all',
+        clearCache: 'Clear cache',
         count: 'Total: {value}',
         spin: 'Spin',
         selected: 'Selected: {value}',
@@ -31,7 +33,6 @@ const TEXT = {
     },
 };
 const DEFAULT_LANGUAGE = 'th';
-const LANGUAGE_KEY = 'random_name.language';
 
 let language = DEFAULT_LANGUAGE;
 
@@ -41,21 +42,8 @@ function t(key, value = '') {
 }
 
 function loadLanguage() {
-    try {
-        const saved = localStorage.getItem(LANGUAGE_KEY);
-        if (Object.hasOwn(TEXT, saved)) language = saved;
-    } catch {
-        // Storage can be blocked by the browser; keep the default.
-    }
-}
-
-function saveLanguage(newLanguage) {
-    language = newLanguage;
-    try {
-        localStorage.setItem(LANGUAGE_KEY, newLanguage);
-    } catch {
-        // The choice still applies until the page is closed.
-    }
+    const saved = loadSaved('language');
+    language = Object.hasOwn(TEXT, saved) ? saved : DEFAULT_LANGUAGE;
 }
 
 // Fills every element marked with data-i18n (text) or data-i18n-label (accessible name).
