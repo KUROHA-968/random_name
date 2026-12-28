@@ -1,6 +1,16 @@
-<h1>อัปโหลดไฟล์ excel เพื่อสร้างข้อมูล</h1>
+<h1>อัปโหลดไฟล์ excel หรือพิมพ์รายชื่อเพื่อสร้างข้อมูล</h1>
 
-<InputFile accept=".xlsx,.xls" OnChange="LoadFileAsync" />
+@* Locked during a spin: changing the list would move the segments away from the chosen stop angle. *@
+<fieldset class="inputs" disabled="@isSpinning">
+    <InputFile accept=".xlsx,.xls" OnChange="LoadFileAsync" aria-label="ไฟล์ excel" />
+
+    <label for="manual-names">หรือพิมพ์รายชื่อ (บรรทัดละ 1 ชื่อ)</label>
+    <textarea id="manual-names" rows="5" @bind="manualText" @bind:event="oninput"></textarea>
+    <div>
+        <button @onclick="AddManualNames" disabled="@string.IsNullOrWhiteSpace(manualText)">เพิ่มรายชื่อ</button>
+        <button @onclick="() => names = []" disabled="@(names.Count == 0)">ล้างทั้งหมด</button>
+    </div>
+</fieldset>
 
 @if (error is not null)
 {
@@ -9,15 +19,26 @@
 
 @if (names.Count > 0)
 {
+    <p>ทั้งหมด @names.Count รายการ</p>
     @* A new key per upload gives each file a fresh wheel. *@
-    <WheelSpinner @key="names" Names="names" OnDelete="index => names.RemoveAt(index)" />
+    <WheelSpinner @key="names" Names="names" OnDelete="index => names.RemoveAt(index)"
+                  OnSpinningChanged="spinning => isSpinning = spinning" />
 }
 
 @code {
     private const long MaxFileSize = 20 * 1024 * 1024;
 
     private List<string> names = [];
+    private string manualText = "";
     private string? error;
+    private bool isSpinning;
+
+    private void AddManualNames()
+    {
+        error = null;
+        names.AddRange(manualText.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries));
+        manualText = "";
+    }
 
     private async Task LoadFileAsync(InputFileChangeEventArgs e)
     {

@@ -46,6 +46,7 @@
 
     [Parameter, EditorRequired] public IReadOnlyList<string> Names { get; set; } = [];
     [Parameter] public EventCallback<int> OnDelete { get; set; }
+    [Parameter] public EventCallback<bool> OnSpinningChanged { get; set; }
 
     private double rotation;
     private bool isSpinning;
@@ -63,9 +64,11 @@
         rotation = WheelGeometry.RotationFor(winner, Names.Count, rotation, position, FullTurns);
 
         isSpinning = true;
+        await OnSpinningChanged.InvokeAsync(true);
         await Task.Delay(SpinDuration);
         isSpinning = false;
         selected = winner;
+        await OnSpinningChanged.InvokeAsync(false);
     }
 
     private async Task DeleteAsync()
