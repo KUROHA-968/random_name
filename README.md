@@ -20,9 +20,16 @@ entry on the wheel.
 Type or paste names into the box, one per line, and add them to the wheel. They are added to whatever is already there.
 Uploading an Excel file replaces the whole list.
 
+## Saved data
+
+The names on the wheel, any text typed but not added yet, and the language are saved in the browser, so they are still
+there after a refresh or when the page is opened again. "Clear all" empties the wheel; "Clear cache" removes everything
+saved and resets the page.
+
 ## Language
 
-The menu at the top right switches the page between Thai (default) and English. The browser remembers the choice.
+The menu at the top right switches the page between Thai and English, and the browser remembers the choice.
+Until a choice is made, the page follows the browser's language setting, or English if it is neither of these.
 To change the wording or add a language, edit `TEXT` in `js/i18n.js`; a new language also needs an `<option>` in
 `index.html`.
 
@@ -35,6 +42,7 @@ To set the browser tab icon, add a square `icon.png` next to `index.html`. Witho
 - `index.html`: the page
 - `css/style.css`: styling
 - `js/app.js`: buttons, inputs and popup
+- `js/storage.js`: saving data in the browser
 - `js/i18n.js`: Thai and English text
 - `js/wheel.js`: drawing the wheel and working out where it stops
 - `js/excel.js`: reading Excel files

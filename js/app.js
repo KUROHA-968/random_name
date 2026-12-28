@@ -39,6 +39,7 @@ function render() {
     $('clear').disabled = names.length === 0;
     $('add').disabled = !manualNames.value.trim();
     drawWheel(wheel, names);
+    save('names', names);
 }
 
 // The list is locked during a spin: changing it would move the segments away from the chosen stop angle.
@@ -86,6 +87,7 @@ $('file').addEventListener('change', event => {
 });
 
 manualNames.addEventListener('input', () => {
+    save('draft', manualNames.value);
     $('add').disabled = !manualNames.value.trim();
 });
 
@@ -93,6 +95,7 @@ $('add').addEventListener('click', () => {
     showError(null);
     names.push(...manualNames.value.split('\n').map(name => name.trim()).filter(Boolean));
     manualNames.value = '';
+    save('draft', '');
     render();
 });
 
@@ -113,10 +116,27 @@ $('delete').addEventListener('click', () => {
 $('cancel').addEventListener('click', () => popup.close());
 
 $('language').addEventListener('change', event => {
-    saveLanguage(event.target.value);
+    language = event.target.value;
+    save('language', language);
     applyLanguage();
 });
 
-loadLanguage();
-applyLanguage();
-render();
+// Forgets everything saved and returns the page to how a new visitor sees it.
+$('clear-cache').addEventListener('click', () => {
+    clearSaved();
+    $('file').value = '';
+    showError(null);
+    restore();
+});
+
+function restore() {
+    const savedNames = loadSaved('names');
+    names = Array.isArray(savedNames) ? savedNames.filter(name => typeof name === 'string') : [];
+    const draft = loadSaved('draft');
+    manualNames.value = typeof draft === 'string' ? draft : '';
+    loadLanguage();
+    applyLanguage();
+    render();
+}
+
+restore();
