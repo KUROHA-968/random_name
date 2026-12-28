@@ -1,0 +1,96 @@
+.wheel-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.wheel-frame {
+    position: relative;
+    width: min(90vw, 500px);
+    aspect-ratio: 1;
+}
+
+.wheel {
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 5px solid black;
+    border-radius: 50%;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0.15, 0.7, 0.2, 1);
+}
+
+.wheel path {
+    stroke: white;
+    stroke-width: 0.5;
+}
+
+.wheel ::deep text {
+    fill: white;
+    font-weight: bold;
+    text-anchor: end;
+    dominant-baseline: central;
+}
+
+.pointer {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    z-index: 2;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 28px solid black;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 2px white);
+}
+
+.center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 15%;
+    height: 15%;
+    margin: 0;
+    padding: 0;
+    color: black;
+    background: white;
+    border: 3px solid black;
+    border-radius: 50%;
+    font-weight: bold;
+    transform: translate(-50%, -50%);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 11;
+    max-width: 90vw;
+    box-sizing: border-box;
+    padding: 20px;
+    color: #213547;
+    background: white;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    transform: translate(-50%, -50%);
+}
+
+.delete {
+    color: white;
+    background: #c0392b;
+}
+
+.cancel {
+    color: white;
+    background: #1e8449;
+}

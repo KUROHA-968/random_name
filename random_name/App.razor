@@ -1,0 +1,49 @@
+<h1>อัปโหลดไฟล์ excel เพื่อสร้างข้อมูล</h1>
+
+<InputFile accept=".xlsx,.xls" OnChange="LoadFileAsync" />
+
+@if (error is not null)
+{
+    <p class="error" role="alert">@error</p>
+}
+
+@if (names.Count > 0)
+{
+    @* A new key per upload gives each file a fresh wheel. *@
+    <WheelSpinner @key="names" Names="names" OnDelete="index => names.RemoveAt(index)" />
+}
+
+@code {
+    private const long MaxFileSize = 20 * 1024 * 1024;
+
+    private List<string> names = [];
+    private string? error;
+
+    private async Task LoadFileAsync(InputFileChangeEventArgs e)
+    {
+        error = null;
+        names = [];
+
+        try
+        {
+            // Browser file streams are async-only, so buffer the file before parsing it.
+            using var buffer = new MemoryStream();
+            await using (var upload = e.File.OpenReadStream(MaxFileSize))
+            {
+                await upload.CopyToAsync(buffer);
+            }
+            buffer.Position = 0;
+
+            names = ExcelNameReader.Read(buffer);
+            if (names.Count == 0)
+            {
+                error = "ไม่พบข้อมูลในไฟล์ (แถวแรกต้องเป็นหัวตาราง)";
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine(ex);
+            error = "อ่านไฟล์ไม่สำเร็จ กรุณาเลือกไฟล์ .xlsx หรือ .xls (ไม่เกิน 20 MB)";
+        }
+    }
+}
