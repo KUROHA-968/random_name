@@ -20,11 +20,18 @@ entry on the wheel.
 Type or paste names into the box, one per line, and add them to the wheel. They are added to whatever is already there.
 Uploading an Excel file replaces the whole list.
 
+## Language
+
+The menu at the top right switches the page between Thai (default) and English. The browser remembers the choice.
+To change the wording or add a language, edit `TEXT` in `js/i18n.js`; a new language also needs an `<option>` in
+`index.html`.
+
 ## Files
 
 - `index.html`: the page
 - `css/style.css`: styling
 - `js/app.js`: buttons, inputs and popup
+- `js/i18n.js`: Thai and English text
 - `js/wheel.js`: drawing the wheel and working out where it stops
 - `js/excel.js`: reading Excel files
 - `lib/sheetjs/`: [SheetJS](https://sheetjs.com) 0.20.3, the library that parses Excel files (Apache 2.0)

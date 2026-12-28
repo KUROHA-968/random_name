@@ -12,12 +12,30 @@ const spinButtons = document.querySelectorAll('.spin');
 let names = [];
 let rotation = 0;
 let selected = -1;
+let errorKey = null;
 
 wheel.style.transitionDuration = `${SPIN_MS}ms`;
 
+// Remembers which message is shown so it can be translated when the language changes.
+function showError(key) {
+    errorKey = key;
+    $('error').textContent = key ? t(key) : '';
+}
+
+function showCount() {
+    $('count').textContent = t('count', names.length);
+}
+
+function applyLanguage() {
+    $('language').value = language;
+    translatePage();
+    showError(errorKey);
+    showCount();
+}
+
 function render() {
     $('wheel-area').hidden = names.length === 0;
-    $('count').textContent = names.length;
+    showCount();
     $('clear').disabled = names.length === 0;
     $('add').disabled = !manualNames.value.trim();
     drawWheel(wheel, names);
@@ -37,21 +55,21 @@ function spin() {
 
     setTimeout(() => {
         setLocked(false);
-        $('selected').textContent = `Selected: ${names[selected]}`;
+        $('selected').textContent = t('selected', names[selected]);
         popup.showModal();
     }, SPIN_MS);
 }
 
 async function loadFile(file) {
-    $('error').textContent = '';
+    showError(null);
     names = [];
     setLocked(true);
     try {
         names = readExcelNames(await file.arrayBuffer());
-        if (names.length === 0) $('error').textContent = 'ไม่พบข้อมูลในไฟล์ (แถวแรกต้องเป็นหัวตาราง)';
+        if (names.length === 0) showError('errorEmpty');
     } catch (error) {
         console.warn(error);
-        $('error').textContent = 'อ่านไฟล์ไม่สำเร็จ กรุณาเลือกไฟล์ .xlsx หรือ .xls';
+        showError('errorRead');
     }
     setLocked(false);
     render();
@@ -72,7 +90,7 @@ manualNames.addEventListener('input', () => {
 });
 
 $('add').addEventListener('click', () => {
-    $('error').textContent = '';
+    showError(null);
     names.push(...manualNames.value.split('\n').map(name => name.trim()).filter(Boolean));
     manualNames.value = '';
     render();
@@ -94,4 +112,11 @@ $('delete').addEventListener('click', () => {
 
 $('cancel').addEventListener('click', () => popup.close());
 
+$('language').addEventListener('change', event => {
+    saveLanguage(event.target.value);
+    applyLanguage();
+});
+
+loadLanguage();
+applyLanguage();
 render();
