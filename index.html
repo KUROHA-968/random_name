@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Random Name</title>
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="lib/sheetjs/xlsx.full.min.js" defer></script>
+    <script src="js/excel.js" defer></script>
+    <script src="js/wheel.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <h1>อัปโหลดไฟล์ excel หรือพิมพ์รายชื่อเพื่อสร้างข้อมูล</h1>
+
+    <fieldset id="inputs">
+        <input id="file" type="file" accept=".xlsx,.xls" aria-label="ไฟล์ excel">
+
+        <label for="manual-names">หรือพิมพ์รายชื่อ (บรรทัดละ 1 ชื่อ)</label>
+        <textarea id="manual-names" rows="5"></textarea>
+        <div>
+            <button id="add" type="button">เพิ่มรายชื่อ</button>
+            <button id="clear" type="button">ล้างทั้งหมด</button>
+        </div>
+    </fieldset>
+
+    <p id="error" role="alert"></p>
+
+    <main id="wheel-area" hidden>
+        <p>ทั้งหมด <span id="count"></span> รายการ</p>
+        <div class="wheel-frame">
+            <div class="pointer"></div>
+            <svg id="wheel" viewBox="-250 -250 500 500"></svg>
+            <button class="spin center-circle" type="button">Spin</button>
+        </div>
+        <button class="spin" type="button">Spin</button>
+    </main>
+
+    <dialog id="popup" aria-labelledby="selected">
+        <h2 id="selected"></h2>
+        <button id="delete" type="button">Delete</button>
+        <button id="cancel" type="button" autofocus>Cancel</button>
+    </dialog>
+</body>
+</html>
