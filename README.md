@@ -28,7 +28,8 @@ saved and resets the page.
 
 ## Language
 
-The menu at the top right switches the page between Thai (default) and English. The browser remembers the choice.
+The menu at the top right switches the page between Thai and English, and the browser remembers the choice.
+Until a choice is made, the page follows the browser's language setting, or English if it is neither of these.
 To change the wording or add a language, edit `TEXT` in `js/i18n.js`; a new language also needs an `<option>` in
 `index.html`.
 

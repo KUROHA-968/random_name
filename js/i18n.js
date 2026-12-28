@@ -32,18 +32,26 @@ const TEXT = {
         errorRead: 'Could not read the file. Please choose an .xlsx or .xls file.',
     },
 };
-const DEFAULT_LANGUAGE = 'th';
+const FALLBACK_LANGUAGE = 'en';
 
-let language = DEFAULT_LANGUAGE;
+let language = FALLBACK_LANGUAGE;
 
 function t(key, value = '') {
     // A function replacement keeps "$" in names from being treated as a pattern.
     return TEXT[language][key].replace('{value}', () => value);
 }
 
+// Uses the visitor's saved choice, or else the browser's preferred language.
 function loadLanguage() {
     const saved = loadSaved('language');
-    language = Object.hasOwn(TEXT, saved) ? saved : DEFAULT_LANGUAGE;
+    language = Object.hasOwn(TEXT, saved) ? saved : browserLanguage();
+}
+
+// Picks the first language in the browser's settings that the page supports; "th-TH" counts as "th".
+function browserLanguage() {
+    return navigator.languages
+        .map(tag => tag.toLowerCase().split('-')[0])
+        .find(code => Object.hasOwn(TEXT, code)) ?? FALLBACK_LANGUAGE;
 }
 
 // Fills every element marked with data-i18n (text) or data-i18n-label (accessible name).
