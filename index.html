@@ -22,28 +22,29 @@
 
     <h1 data-i18n="heading">อัปโหลดไฟล์ excel หรือพิมพ์รายชื่อเพื่อสร้างข้อมูล</h1>
 
-    <fieldset id="inputs">
-        <input id="file" type="file" accept=".xlsx,.xls" data-i18n-label="fileLabel" aria-label="ไฟล์ excel">
+    <main class="layout">
+        <fieldset id="inputs">
+            <input id="file" type="file" accept=".xlsx,.xls" data-i18n-label="fileLabel" aria-label="ไฟล์ excel">
 
-        <label for="manual-names" data-i18n="manualLabel">หรือพิมพ์รายชื่อ (บรรทัดละ 1 ชื่อ)</label>
-        <textarea id="manual-names" rows="5"></textarea>
-        <div>
-            <button id="add" type="button" data-i18n="add">เพิ่มรายชื่อ</button>
-            <button id="clear" type="button" data-i18n="clear">ล้างทั้งหมด</button>
-            <button id="clear-cache" type="button" data-i18n="clearCache">ล้างแคช</button>
-        </div>
-    </fieldset>
+            <label for="manual-names" data-i18n="manualLabel">หรือพิมพ์รายชื่อ (บรรทัดละ 1 ชื่อ)</label>
+            <textarea id="manual-names" rows="5"></textarea>
+            <div>
+                <button id="add" type="button" data-i18n="add">เพิ่มรายชื่อ</button>
+                <button id="clear" type="button" data-i18n="clear">ล้างทั้งหมด</button>
+                <button id="clear-cache" type="button" data-i18n="clearCache">ล้างแคช</button>
+            </div>
+            <p id="error" role="alert"></p>
+        </fieldset>
 
-    <p id="error" role="alert"></p>
-
-    <main id="wheel-area" hidden>
-        <p id="count"></p>
-        <div class="wheel-frame">
-            <div class="pointer"></div>
-            <svg id="wheel" viewBox="-250 -250 500 500"></svg>
-            <button class="spin center-circle" type="button" data-i18n="spin">หมุน</button>
-        </div>
-        <button class="spin" type="button" data-i18n="spin">หมุน</button>
+        <section id="wheel-area" hidden>
+            <p id="count"></p>
+            <div class="wheel-frame">
+                <div class="pointer"></div>
+                <svg id="wheel" viewBox="-250 -250 500 500"></svg>
+                <button class="spin center-circle" type="button" data-i18n="spin">หมุน</button>
+            </div>
+            <button class="spin" type="button" data-i18n="spin">หมุน</button>
+        </section>
     </main>
 
     <dialog id="popup" aria-labelledby="selected">
